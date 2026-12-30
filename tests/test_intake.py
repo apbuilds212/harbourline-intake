@@ -3,14 +3,13 @@
 from __future__ import annotations
 
 import json
-import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 
 import pytest
 from pydantic import ValidationError
 
-from scripts import run_samples
+from scripts import demo_validation_failure
 from src.config import Config
 from src.intake import IntakeFailed, run, run_traced
 from src.schema import Intake
@@ -97,26 +96,20 @@ def test_loop_stops_at_three_calls():
     assert len(client.requests) == 3
 
 
-def test_run_samples_writes_validation_failure_to_log(tmp_path, monkeypatch):
-    emails, out = tmp_path / "emails", tmp_path / "out"
-    emails.mkdir()
-    (emails / "sample.txt").write_text("email", encoding="utf-8")
-    client = FakeClient([INVALID, VALID])
-    monkeypatch.setattr("src.intake.anthropic.Anthropic", lambda: client)
-    monkeypatch.setattr(run_samples, "load_config", lambda: CONFIG)
-    monkeypatch.setattr(sys, "argv", ["run_samples.py", "--emails", str(emails), "--out", str(out)])
+def test_demo_logs_validation_failure(tmp_path):
+    assert demo_validation_failure.main(["--out", str(tmp_path)]) == 0
 
-    assert run_samples.main() == 0
-
-    [line] = (out / "log.jsonl").read_text(encoding="utf-8").splitlines()
+    [line] = (tmp_path / "log.jsonl").read_text(encoding="utf-8").splitlines()
     entry = json.loads(line)
+    assert entry["model"] == demo_validation_failure.MODEL_LABEL
     assert entry["outcome"] == "valid"
     assert entry["model_calls"] == 2
     [failure] = entry["validation_failures"]
     assert failure["call"] == 1
     assert "next_action must be 'ask'" in failure["error"]
-    raw = json.loads((out / "sample.attempt1.raw.json").read_text(encoding="utf-8"))
-    assert raw["content"][0]["input"] == INVALID
+    raw = json.loads((tmp_path / "forced_failure.attempt1.raw.json").read_text(encoding="utf-8"))
+    assert raw["simulated"] is True
+    assert raw["content"][0]["input"] == demo_validation_failure.BROKEN
 
 
 @pytest.mark.parametrize(

@@ -23,13 +23,13 @@ from src.config import load_config  # noqa: E402
 from src.intake import run_traced  # noqa: E402
 
 
-def main() -> int:
+def main(argv: list[str] | None = None, client=None, config=None) -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--emails", default=str(ROOT / "data" / "emails"))
     parser.add_argument("--out", default=str(ROOT / "runs" / "week-1"))
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
 
-    config = load_config()
+    config = config or load_config()
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     log_path = out / "log.jsonl"
@@ -41,7 +41,7 @@ def main() -> int:
     valid = 0
     with log_path.open("a", encoding="utf-8") as log:
         for path in emails:
-            result = run_traced(path.read_text(encoding="utf-8"), config=config)
+            result = run_traced(path.read_text(encoding="utf-8"), client=client, config=config)
 
             for attempt in result.validation_failures:
                 raw_path = out / f"{path.stem}.attempt{attempt.call}.raw.json"

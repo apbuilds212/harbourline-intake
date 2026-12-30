@@ -1,0 +1,22 @@
+{
+  "simulated": true,
+  "note": "Scripted by scripts/demo_validation_failure.py. Not a real model response.",
+  "model": "SIMULATED-no-api-call",
+  "stop_reason": "tool_use",
+  "content": [
+    {
+      "type": "tool_use",
+      "id": "simulated_1",
+      "name": "validate_intake",
+      "input": {
+        "category": "coverage",
+        "missing_fields": [
+          "policy_number"
+        ],
+        "next_action": "draft",
+        "customer_message": "Could you please send us your policy number?",
+        "confidence": 0.9
+      }
+    }
+  ]
+}

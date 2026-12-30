@@ -1,0 +1,9 @@
+{
+  "category": "coverage",
+  "missing_fields": [
+    "policy_number"
+  ],
+  "next_action": "ask",
+  "customer_message": "Could you please send us your policy number?",
+  "confidence": 0.9
+}
