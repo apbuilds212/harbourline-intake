@@ -1,0 +1,9 @@
+{
+  "category": "coverage",
+  "missing_fields": [
+    "policy_number"
+  ],
+  "next_action": "ask",
+  "customer_message": "Hi Priya, thank you for getting in touch. To check whether a dermatologist visit is covered and whether you need a referral, could you please send us your policy number? Once we have it, our team will look into your coverage and get back to you.",
+  "confidence": 0.93
+}
