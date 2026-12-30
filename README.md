@@ -44,6 +44,11 @@ to `runs/week-1/`:
 
 Offline tests (no API key needed): `python -m pytest -q`
 
+A sample run may contain no validation failures, because the model often
+gets the object right first time. To see one being logged, run
+`python -m pytest -q -k validation_failure`. It feeds the runner a scripted
+invalid object and checks the log line and the saved raw response.
+
 ## How it works
 
 | Step | Owner | Where |
