@@ -44,10 +44,23 @@ to `runs/week-1/`:
 
 Offline tests (no API key needed): `python -m pytest -q`
 
-A sample run may contain no validation failures, because the model often
-gets the object right first time. To see one being logged, run
-`python -m pytest -q -k validation_failure`. It feeds the runner a scripted
-invalid object and checks the log line and the saved raw response.
+## See a validation failure being logged
+
+All five real samples in `runs/week-1/` passed on the first call, so that
+log has no failures in it. `runs/forced-failure-demo/` shows what one looks
+like. **It is a forced failure, not a real model response.** To recreate it
+(no API key needed):
+
+```bash
+python scripts/demo_validation_failure.py
+```
+
+The script feeds the real intake loop, validator, and logger a scripted
+object that breaks a rule, then a corrected one. The result:
+
+- `log.jsonl`: two calls, with the first call's error in `validation_failures`
+- `forced_failure.attempt1.raw.json`: the rejected response, saved in full
+- `forced_failure.json`: the corrected object that passed
 
 ## How it works
 
@@ -83,7 +96,9 @@ data/emails/            five sample emails
 prompts/intake_v1.md    the only prompt; new versions get a new file
 src/                    config, schema, intake loop
 scripts/run_samples.py  the one command
+scripts/demo_validation_failure.py  recreates the forced failure
 runs/week-1/            committed outputs and log
+runs/forced-failure-demo/  scripted failure, to show how one is logged
 engagement/             client solution brief
 evals/cases.jsonl       empty; grows in week 4
 ```
