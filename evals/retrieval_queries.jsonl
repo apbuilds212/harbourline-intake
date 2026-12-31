@@ -1,0 +1,10 @@
+{"id": "q01", "query": "Is a dermatologist covered?", "expected": ["4.2a"], "must_not": ["4.2"]}
+{"id": "q02", "query": "Do I need anything from my own doctor before I book a skin doctor?", "expected": ["4.2a"], "must_not": ["4.2"]}
+{"id": "q03", "query": "clause 4.2a", "expected": ["4.2a"], "must_not": ["4.2"]}
+{"id": "q04", "query": "How long do I have to send you the bill after my appointment?", "expected": ["6.1"], "must_not": []}
+{"id": "q05", "query": "How many physio sessions can I have each year?", "expected": ["5.3", "8.2"], "must_not": []}
+{"id": "q06", "query": "My card was declined and now you say I'm not insured any more. Can I get my cover back?", "expected": ["7.3"], "must_not": []}
+{"id": "q07", "query": "What happens if I get ill while I'm abroad on holiday?", "expected": ["5.6"], "must_not": []}
+{"id": "q08", "query": "¿Mi plan paga las gafas graduadas?", "expected": ["5.5"], "must_not": []}
+{"id": "q09", "query": "I was knocked off my bike and went straight to A&E without ringing you first. Will you pay?", "expected": ["4.5"], "must_not": []}
+{"id": "q10", "query": "Can my daughter stay on my policy when she goes to uni?", "expected": ["2.3"], "must_not": []}

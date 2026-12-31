@@ -1,0 +1,4 @@
+{"id": "dermatologist", "query": "Is a dermatologist covered?", "expect_evidence": ["enough"], "expect_citations": ["4.2a"]}
+{"id": "veterinary", "query": "What is the excess on a veterinary plan?", "expect_evidence": ["missing"], "expect_citations": []}
+{"id": "physio_limit", "query": "How many physiotherapy sessions are covered in a policy year?", "expect_evidence": ["conflicting"], "expect_citations": ["5.3", "8.2"]}
+{"id": "old_rule", "query": "Does clause 4.2 still apply to specialist visits?", "expect_evidence": ["stale"], "expect_citations": ["4.2a"]}
