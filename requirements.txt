@@ -2,3 +2,6 @@ anthropic>=2.21,<3
 pydantic>=2.7,<3
 python-dotenv>=1.0
 pytest>=8
+numpy>=1.26
+onnxruntime>=1.17
+tokenizers>=0.19,<1

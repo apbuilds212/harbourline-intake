@@ -11,7 +11,7 @@
 ### Clause 1.1: Plans offered
 Effective: 2025-01-01
 
-Harbourline sells three health plans for people: Harbour Basic, Harbour Plus, and Harbour Family. It sells no other kind of insurance.
+Harbourline sells three health plans for people: Harbour Basic, Harbour Plus, and Harbour Family.
 
 ### Clause 1.2: Policy number
 Effective: 2025-01-01
