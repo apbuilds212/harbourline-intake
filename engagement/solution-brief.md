@@ -32,7 +32,7 @@ customer or a draft reply to review.
 1. **Send email.** Every customer message is a draft that an agent sends.
 2. **Pay, approve, or deny a claim.** Claim decisions stay with adjusters.
 3. **Promise coverage.** It may not tell a customer a treatment is covered
-   until week 2 can cite the policy clause, and even then an agent sends it.
+   unless it cites a current policy clause, and even then an agent sends it.
 4. **Change policy, billing, or ticket records.** Ticket updates come in
    week 3, and only after a person approves.
 5. **Handle phone, chat, or attachments.** Email body text only.
@@ -42,5 +42,8 @@ customer or a draft reply to review.
 - Every sample email produces an object that passes schema validation.
 - If a coverage or billing email has no policy number, `missing_fields`
   includes `policy_number` and `next_action` is `ask`.
-- No email uses more than 3 model calls, and every call is logged with
+- A coverage answer cites a current clause, never a superseded one. With no
+  clause to cite, or two that disagree, it says so and a person decides.
+- A request for another customer's records returns nothing.
+- No step uses more than 3 model calls, and every call is logged with
   tokens and latency.

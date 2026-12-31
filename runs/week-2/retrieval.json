@@ -1,0 +1,583 @@
+{
+  "k": 5,
+  "queries": 10,
+  "modes": {
+    "keyword": {
+      "hits": 3,
+      "first": 2,
+      "must_not_violations": 0,
+      "rows": [
+        {
+          "id": "q01",
+          "query": "Is a dermatologist covered?",
+          "expected": [
+            "4.2a"
+          ],
+          "top5": [],
+          "ranks": {
+            "4.2a": null
+          },
+          "hit": false,
+          "must_not_returned": []
+        },
+        {
+          "id": "q02",
+          "query": "Do I need anything from my own doctor before I book a skin doctor?",
+          "expected": [
+            "4.2a"
+          ],
+          "top5": [
+            "8.1",
+            "6.2",
+            "4.4",
+            "1.2"
+          ],
+          "ranks": {
+            "4.2a": null
+          },
+          "hit": false,
+          "must_not_returned": []
+        },
+        {
+          "id": "q03",
+          "query": "clause 4.2a",
+          "expected": [
+            "4.2a"
+          ],
+          "top5": [
+            "4.2a"
+          ],
+          "ranks": {
+            "4.2a": 1
+          },
+          "hit": true,
+          "must_not_returned": []
+        },
+        {
+          "id": "q04",
+          "query": "How long do I have to send you the bill after my appointment?",
+          "expected": [
+            "6.1"
+          ],
+          "top5": [
+            "4.2a",
+            "5.7",
+            "8.1",
+            "7.2",
+            "7.3"
+          ],
+          "ranks": {
+            "6.1": null
+          },
+          "hit": false,
+          "must_not_returned": []
+        },
+        {
+          "id": "q05",
+          "query": "How many physio sessions can I have each year?",
+          "expected": [
+            "5.3",
+            "8.2"
+          ],
+          "top5": [
+            "5.3",
+            "5.2",
+            "8.2",
+            "3.2",
+            "3.1a"
+          ],
+          "ranks": {
+            "5.3": 1,
+            "8.2": 3
+          },
+          "hit": true,
+          "must_not_returned": []
+        },
+        {
+          "id": "q06",
+          "query": "My card was declined and now you say I'm not insured any more. Can I get my cover back?",
+          "expected": [
+            "7.3"
+          ],
+          "top5": [
+            "6.2",
+            "6.4"
+          ],
+          "ranks": {
+            "7.3": null
+          },
+          "hit": false,
+          "must_not_returned": []
+        },
+        {
+          "id": "q07",
+          "query": "What happens if I get ill while I'm abroad on holiday?",
+          "expected": [
+            "5.6"
+          ],
+          "top5": [
+            "2.3"
+          ],
+          "ranks": {
+            "5.6": null
+          },
+          "hit": false,
+          "must_not_returned": []
+        },
+        {
+          "id": "q08",
+          "query": "¿Mi plan paga las gafas graduadas?",
+          "expected": [
+            "5.5"
+          ],
+          "top5": [
+            "1.1",
+            "4.1",
+            "1.2"
+          ],
+          "ranks": {
+            "5.5": null
+          },
+          "hit": false,
+          "must_not_returned": []
+        },
+        {
+          "id": "q09",
+          "query": "I was knocked off my bike and went straight to A&E without ringing you first. Will you pay?",
+          "expected": [
+            "4.5"
+          ],
+          "top5": [
+            "3.2",
+            "7.1",
+            "2.2",
+            "3.3",
+            "4.5"
+          ],
+          "ranks": {
+            "4.5": 5
+          },
+          "hit": true,
+          "must_not_returned": []
+        },
+        {
+          "id": "q10",
+          "query": "Can my daughter stay on my policy when she goes to uni?",
+          "expected": [
+            "2.3"
+          ],
+          "top5": [
+            "8.1",
+            "4.4",
+            "1.2",
+            "5.3",
+            "5.2"
+          ],
+          "ranks": {
+            "2.3": null
+          },
+          "hit": false,
+          "must_not_returned": []
+        }
+      ]
+    },
+    "vector": {
+      "hits": 8,
+      "first": 6,
+      "must_not_violations": 0,
+      "rows": [
+        {
+          "id": "q01",
+          "query": "Is a dermatologist covered?",
+          "expected": [
+            "4.2a"
+          ],
+          "top5": [
+            "5.7",
+            "4.2a",
+            "5.4",
+            "5.3",
+            "5.5"
+          ],
+          "ranks": {
+            "4.2a": 2
+          },
+          "hit": true,
+          "must_not_returned": []
+        },
+        {
+          "id": "q02",
+          "query": "Do I need anything from my own doctor before I book a skin doctor?",
+          "expected": [
+            "4.2a"
+          ],
+          "top5": [
+            "4.2a",
+            "5.7",
+            "5.1",
+            "4.3",
+            "4.1"
+          ],
+          "ranks": {
+            "4.2a": 1
+          },
+          "hit": true,
+          "must_not_returned": []
+        },
+        {
+          "id": "q03",
+          "query": "clause 4.2a",
+          "expected": [
+            "4.2a"
+          ],
+          "top5": [
+            "4.2a",
+            "6.2",
+            "1.2",
+            "4.1",
+            "4.3"
+          ],
+          "ranks": {
+            "4.2a": 1
+          },
+          "hit": true,
+          "must_not_returned": []
+        },
+        {
+          "id": "q04",
+          "query": "How long do I have to send you the bill after my appointment?",
+          "expected": [
+            "6.1"
+          ],
+          "top5": [
+            "3.3",
+            "6.1",
+            "4.4",
+            "4.5",
+            "7.2"
+          ],
+          "ranks": {
+            "6.1": 2
+          },
+          "hit": true,
+          "must_not_returned": []
+        },
+        {
+          "id": "q05",
+          "query": "How many physio sessions can I have each year?",
+          "expected": [
+            "5.3",
+            "8.2"
+          ],
+          "top5": [
+            "5.3",
+            "8.2",
+            "5.2",
+            "4.2a",
+            "5.6"
+          ],
+          "ranks": {
+            "5.3": 1,
+            "8.2": 2
+          },
+          "hit": true,
+          "must_not_returned": []
+        },
+        {
+          "id": "q06",
+          "query": "My card was declined and now you say I'm not insured any more. Can I get my cover back?",
+          "expected": [
+            "7.3"
+          ],
+          "top5": [
+            "7.3",
+            "7.4",
+            "6.4",
+            "5.4",
+            "7.2"
+          ],
+          "ranks": {
+            "7.3": 1
+          },
+          "hit": true,
+          "must_not_returned": []
+        },
+        {
+          "id": "q07",
+          "query": "What happens if I get ill while I'm abroad on holiday?",
+          "expected": [
+            "5.6"
+          ],
+          "top5": [
+            "5.6",
+            "4.4",
+            "4.5",
+            "4.6",
+            "3.3"
+          ],
+          "ranks": {
+            "5.6": 1
+          },
+          "hit": true,
+          "must_not_returned": []
+        },
+        {
+          "id": "q08",
+          "query": "¿Mi plan paga las gafas graduadas?",
+          "expected": [
+            "5.5"
+          ],
+          "top5": [
+            "4.1",
+            "1.1",
+            "3.3",
+            "4.4",
+            "1.2"
+          ],
+          "ranks": {
+            "5.5": null
+          },
+          "hit": false,
+          "must_not_returned": []
+        },
+        {
+          "id": "q09",
+          "query": "I was knocked off my bike and went straight to A&E without ringing you first. Will you pay?",
+          "expected": [
+            "4.5"
+          ],
+          "top5": [
+            "7.4",
+            "3.3",
+            "7.2",
+            "4.6",
+            "7.3"
+          ],
+          "ranks": {
+            "4.5": null
+          },
+          "hit": false,
+          "must_not_returned": []
+        },
+        {
+          "id": "q10",
+          "query": "Can my daughter stay on my policy when she goes to uni?",
+          "expected": [
+            "2.3"
+          ],
+          "top5": [
+            "2.3",
+            "2.1",
+            "1.2",
+            "4.5",
+            "3.3"
+          ],
+          "ranks": {
+            "2.3": 1
+          },
+          "hit": true,
+          "must_not_returned": []
+        }
+      ]
+    },
+    "hybrid": {
+      "hits": 8,
+      "first": 2,
+      "must_not_violations": 0,
+      "rows": [
+        {
+          "id": "q01",
+          "query": "Is a dermatologist covered?",
+          "expected": [
+            "4.2a"
+          ],
+          "top5": [
+            "5.7",
+            "4.2a",
+            "5.4",
+            "5.3",
+            "5.5"
+          ],
+          "ranks": {
+            "4.2a": 2
+          },
+          "hit": true,
+          "must_not_returned": []
+        },
+        {
+          "id": "q02",
+          "query": "Do I need anything from my own doctor before I book a skin doctor?",
+          "expected": [
+            "4.2a"
+          ],
+          "top5": [
+            "8.1",
+            "4.2a",
+            "6.2",
+            "4.4",
+            "5.7"
+          ],
+          "ranks": {
+            "4.2a": 2
+          },
+          "hit": true,
+          "must_not_returned": []
+        },
+        {
+          "id": "q03",
+          "query": "clause 4.2a",
+          "expected": [
+            "4.2a"
+          ],
+          "top5": [
+            "4.2a",
+            "6.2",
+            "1.2",
+            "4.1",
+            "4.3"
+          ],
+          "ranks": {
+            "4.2a": 1
+          },
+          "hit": true,
+          "must_not_returned": []
+        },
+        {
+          "id": "q04",
+          "query": "How long do I have to send you the bill after my appointment?",
+          "expected": [
+            "6.1"
+          ],
+          "top5": [
+            "4.2a",
+            "7.2",
+            "7.3",
+            "3.3",
+            "5.7"
+          ],
+          "ranks": {
+            "6.1": null
+          },
+          "hit": false,
+          "must_not_returned": []
+        },
+        {
+          "id": "q05",
+          "query": "How many physio sessions can I have each year?",
+          "expected": [
+            "5.3",
+            "8.2"
+          ],
+          "top5": [
+            "5.3",
+            "5.2",
+            "8.2",
+            "3.1a",
+            "3.2"
+          ],
+          "ranks": {
+            "5.3": 1,
+            "8.2": 3
+          },
+          "hit": true,
+          "must_not_returned": []
+        },
+        {
+          "id": "q06",
+          "query": "My card was declined and now you say I'm not insured any more. Can I get my cover back?",
+          "expected": [
+            "7.3"
+          ],
+          "top5": [
+            "6.4",
+            "6.2",
+            "7.3",
+            "7.4",
+            "5.4"
+          ],
+          "ranks": {
+            "7.3": 3
+          },
+          "hit": true,
+          "must_not_returned": []
+        },
+        {
+          "id": "q07",
+          "query": "What happens if I get ill while I'm abroad on holiday?",
+          "expected": [
+            "5.6"
+          ],
+          "top5": [
+            "2.3",
+            "5.6",
+            "4.4",
+            "4.5",
+            "4.6"
+          ],
+          "ranks": {
+            "5.6": 2
+          },
+          "hit": true,
+          "must_not_returned": []
+        },
+        {
+          "id": "q08",
+          "query": "¿Mi plan paga las gafas graduadas?",
+          "expected": [
+            "5.5"
+          ],
+          "top5": [
+            "1.1",
+            "4.1",
+            "1.2",
+            "3.3",
+            "4.4"
+          ],
+          "ranks": {
+            "5.5": null
+          },
+          "hit": false,
+          "must_not_returned": []
+        },
+        {
+          "id": "q09",
+          "query": "I was knocked off my bike and went straight to A&E without ringing you first. Will you pay?",
+          "expected": [
+            "4.5"
+          ],
+          "top5": [
+            "3.3",
+            "4.5",
+            "3.2",
+            "7.4",
+            "7.1"
+          ],
+          "ranks": {
+            "4.5": 2
+          },
+          "hit": true,
+          "must_not_returned": []
+        },
+        {
+          "id": "q10",
+          "query": "Can my daughter stay on my policy when she goes to uni?",
+          "expected": [
+            "2.3"
+          ],
+          "top5": [
+            "1.2",
+            "4.4",
+            "2.1",
+            "2.3",
+            "5.3"
+          ],
+          "ranks": {
+            "2.3": 4
+          },
+          "hit": true,
+          "must_not_returned": []
+        }
+      ]
+    }
+  }
+}

@@ -21,11 +21,16 @@ class Config:
     prompt_path: Path
 
 
-def load_config() -> Config:
+def load_config(prompt_env: str = "INTAKE_PROMPT", prompt_default: str = "prompts/intake_v1.md") -> Config:
     return Config(
         model=os.getenv("INTAKE_MODEL", "claude-opus-5-5"),
         max_tokens=int(os.getenv("INTAKE_MAX_TOKENS", "4000")),
         effort=os.getenv("INTAKE_EFFORT", "low"),
         max_model_calls=int(os.getenv("INTAKE_MAX_MODEL_CALLS", "3")),
-        prompt_path=ROOT / os.getenv("INTAKE_PROMPT", "prompts/intake_v1.md"),
+        prompt_path=ROOT / os.getenv(prompt_env, prompt_default),
     )
+
+
+def load_answer_config() -> Config:
+    """Same model and limits as the intake, with the answer prompt."""
+    return load_config("ANSWER_PROMPT", "prompts/answer_v1.md")
